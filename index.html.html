@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Univex-Estudiantes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Estilos clásicos institucionales tipo Apache Wicket / Tapestry (UniveX IV UMNG) */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+      color: #222222;
+      font-family: Verdana, Arial, Helvetica, sans-serif;
+      font-size: 11px;
+    }
+
+    /* Marco clásico de página de login */
+    .login-outer-frame {
+      border: 1px solid #3c5488;
+      background-color: #ffffff;
+      max-width: 980px;
+      margin: 10px auto;
+      padding: 0 0 18px 0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .login-header-bar {
+      background: linear-gradient(to bottom, #f2f2f2 0%, #e0e0e0 100%);
+      border-bottom: 1px solid #c5c5c5;
+      padding: 6px 14px;
+      font-weight: bold;
+      font-size: 13px;
+      color: #222222;
+    }
+
+    .login-inner-box {
+      border: 1px solid #d0d0d0;
+      background-color: #f8f8f8;
+      margin: 12px 14px 0 14px;
+      padding: 16px 20px 24px 20px;
+    }
+
+    /* Campos de formulario clásicos */
+    .univex-input-cream {
+      background-color: #fffde7;
+      border: 1px solid #999999;
+      padding: 3px 5px;
+      font-size: 11px;
+      color: #111111;
+      outline: none;
+    }
+    .univex-input-cream:focus {
+      border-color: #3c5488;
+    }
+
+    .univex-input-pink {
+      background-color: #fce4e4;
+      border: 1px solid #c79a9a;
+      padding: 3px 5px;
+      font-size: 11px;
+      color: #111111;
+      outline: none;
+    }
+    .univex-input-pink:focus {
+      border-color: #a94442;
+    }
+
+    .univex-input-mint {
+      background-color: #e8f8e8;
+      border: 1px solid #99b899;
+      padding: 2px 5px;
+      font-size: 11px;
+      color: #111111;
+      outline: none;
+    }
+
+    /* Botones clásicos */
+    .univex-btn-green {
+      background: linear-gradient(to bottom, #5cb85c 0%, #449d44 100%);
+      border: 1px solid #398439;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 4px 18px;
+      cursor: pointer;
+      border-radius: 2px;
+      text-decoration: underline;
+    }
+    .univex-btn-green:hover {
+      background: linear-gradient(to bottom, #4cae4c 0%, #398439 100%);
+    }
+
+    .univex-btn-dark {
+      background: linear-gradient(to bottom, #4d4d4d 0%, #2b2b2b 100%);
+      border: 1px solid #1a1a1a;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 5px 14px;
+      cursor: pointer;
+      border-radius: 2px;
+      text-decoration: underline;
+    }
+    .univex-btn-dark:hover {
+      background: linear-gradient(to bottom, #3f3f3f 0%, #1c1c1c 100%);
+    }
+
+    /* Barra superior negra del portal */
+    .portal-topbar {
+      background-color: #2b2b2b;
+      color: #f0f0f0;
+      padding: 5px 12px;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #111111;
+    }
+
+    /* Menú lateral izquierdo */
+    .sidebar-panel {
+      width: 215px;
+      min-width: 215px;
+      background-color: #e9e9e9;
+      border: 1px solid #c0c0c0;
+      padding: 3px;
+    }
+
+    .sidebar-title {
+      font-weight: bold;
+      font-size: 11px;
+      color: #222222;
+      padding: 4px 6px;
+      background: linear-gradient(to bottom, #f0f0f0 0%, #dcdcdc 100%);
+      border-bottom: 1px solid #bdbdbd;
+      margin-bottom: 3px;
+    }
+
+    .menu-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: linear-gradient(to bottom, #f7f7f7 0%, #e1e1e1 100%);
+      border: 1px solid #bdbdbd;
+      color: #222222;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 6px 8px;
+      margin-bottom: 2px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 #ffffff;
+    }
+    .menu-btn:hover {
+      background: linear-gradient(to bottom, #ffffff 0%, #d4d4d4 100%);
+      border-color: #999999;
+    }
+    .menu-btn.active {
+      background: linear-gradient(to bottom, #dcdcdc 0%, #c8c8c8 100%);
+      border-color: #777777;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Paneles Wicket / Tapestry */
+    .wicket-panel {
+      border: 1px solid #3c5488;
+      background-color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .wicket-panel-header {
+      background: linear-gradient(to bottom, #e6e6e6 0%, #d2d2d2 100%);
+      border-bottom: 1px solid #b5b5b5;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .wicket-panel-title {
+      font-size: 15px;
+      font-weight: bold;
+      color: #222222;
+    }
+
+    .wicket-watermark {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      color: #d89696;
+      text-transform: uppercase;
+      font-variant: small-caps;
+    }
+
+    /* Tablas de datos Wicket */
+    .wicket-table-wrap {
+      border: 1px solid #c0c0c0;
+      background-color: #f9f9f9;
+      overflow-x: auto;
+    }
+
+    .wicket-pager {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 8px;
+      background-color: #efefef;
+      border-bottom: 1px solid #c8c8c8;
+      font-size: 11px;
+    }
+
+    .pager-btn {
+      background: linear-gradient(to bottom, #ffffff 0%, #e4e4e4 100%);
+      border: 1px solid #b5b5b5;
+      padding: 1px 6px;
+      font-size: 10px;
+      cursor: pointer;
+      color: #222222;
+    }
+    .pager-btn:hover {
+      background: #dcdcdc;
+    }
+    .pager-btn.active {
+      background: #c8c8c8;
+      font-weight: bold;
+      border-color: #888888;
+    }
+
+    .wicket-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      min-width: 680px;
+    }
+
+    .wicket-table thead th {
+      background: linear-gradient(to bottom, #d4d4d4 0%, #b3b3b3 100%);
+      border: 1px solid #a0a0a0;
+      padding: 4px 6px;
+      text-align: left;
+      font-weight: bold;
+      color: #111111;
+      white-space: nowrap;
+    }
+
+    .wicket-table tbody tr:nth-child(odd) {
+      background-color: #ffffff;
+    }
+    .wicket-table tbody tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+    .wicket-table tbody tr:hover {
+      background-color: #e6eef8;
+    }
+
+    .wicket-table tbody td {
+      border-bottom: 1px solid #dddddd;
+      border-right: 1px solid #eeeeee;
+      padding: 3px 6px;
+      color: #222222;
+      white-space: nowrap;
+    }
+
+    .orange-alert-bar {
+      background-color: #f39c12;
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 12px;
+      padding: 12px 14px;
+      border: 1px solid #d68910;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar-panel {
+        width: 100%;
+        min-width: 100%;
+      }
+      .portal-layout {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast de notificaciones (sin alert/confirm) -->
+  <div id="toast-box" class="hidden fixed bottom-4 right-4 z-50 px-4 py-2 text-[11px] font-bold rounded border shadow-md"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. PANTALLA DE INGRESO (LOGIN)                                        -->
+  <!-- ===================================================================== -->
+  <div id="login-view" class="px-2 py-2">
+    <div class="login-outer-frame">
+      <div class="login-header-bar">Portal de Estudiantes</div>
+
+      <div class="login-inner-box">
+        <div id="auth-mode-banner" class="bg-[#ff0000] text-white font-bold text-[12px] px-3 py-1 inline-block mb-4">
+          Acceso por DIRECTORIO ACTIVO
+        </div>
+
+        <div class="max-w-[360px]">
+          <!-- Escudo institucional SVG Universidad Militar Nueva Granada -->
+          <div class="mb-3 pl-4">
+            <svg width="155" height="175" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" aria-label="Escudo Universidad Militar Nueva Granada">
+              <!-- Cinta superior -->
+              <path d="M40 30 Q100 5 160 30 L152 46 Q100 25 48 46 Z" fill="#8b1e24" stroke="#5a1216" stroke-width="1.5"/>
+              <text x="100" y="31" font-family="Georgia, serif" font-size="7.5" fill="#ffffff" text-anchor="middle" font-weight="bold">SCIENTIAE · PATRIAE · FAMILIAE</text>
+
+              <!-- Laureles -->
+              <g fill="#2e6b34" stroke="#1d4721" stroke-width="0.6">
+                <ellipse cx="46" cy="70" rx="8" ry="4" transform="rotate(-35 46 70)"/>
+                <ellipse cx="38" cy="88" rx="8" ry="4" transform="rotate(-20 38 88)"/>
+                <ellipse cx="38" cy="108" rx="8" ry="4" transform="rotate(0 38 108)"/>
+                <ellipse cx="44" cy="128" rx="8" ry="4" transform="rotate(20 44 128)"/>
+                <ellipse cx="56" cy="146" rx="8" ry="4" transform="rotate(35 56 146)"/>
+                <ellipse cx="72" cy="158" rx="8" ry="4" transform="rotate(50 72 158)"/>
+
+                <ellipse cx="154" cy="70" rx="8" ry="4" transform="rotate(35 154 70)"/>
+                <ellipse cx="162" cy="88" rx="8" ry="4" transform="rotate(20 162 88)"/>
+                <ellipse cx="162" cy="108" rx="8" ry="4" transform="rotate(0 162 108)"/>
+                <ellipse cx="156" cy="128" rx="8" ry="4" transform="rotate(-20 156 128)"/>
+                <ellipse cx="144" cy="146" rx="8" ry="4" transform="rotate(-35 144 146)"/>
+                <ellipse cx="128" cy="158" rx="8" ry="4" transform="rotate(-50 128 158)"/>
+              </g>
+
+              <!-- Cuerpo del escudo -->
+              <defs>
+                <clipPath id="shield-clip">
+                  <path d="M58 50 L142 50 L142 112 C142 140 122 155 100 166 C78 155 58 140 58 112 Z"/>
+                </clipPath>
+              </defs>
+              <g clip-path="url(#shield-clip)">
+                <!-- Diagonal azul y amarillo -->
+                <polygon points="58,50 142,50 142,166 58,166" fill="#0d2b6b"/>
+                <polygon points="58,50 58,166 142,166" fill="#f0b429"/>
+                <!-- División central roja -->
+                <circle cx="84" cy="122" r="14" fill="#c0392b" stroke="#7d1f16" stroke-width="1"/>
+                <path d="M84 102 L80 112 L88 112 Z" fill="#2e6b34"/>
+                <!-- Pluma y sable estilizados -->
+                <line x1="100" y1="62" x2="130" y2="108" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                <line x1="130" y1="62" x2="98" y2="112" stroke="#dce6f7" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+              <path d="M58 50 L142 50 L142 112 C142 140 122 155 100 166 C78 155 58 140 58 112 Z" fill="none" stroke="#333333" stroke-width="2"/>
+
+              <!-- Texto institucional -->
+              <text x="100" y="185" font-family="Georgia, serif" font-size="10.5" font-weight="bold" fill="#111111" text-anchor="middle">UNIVERSIDAD MILITAR</text>
+              <text x="100" y="200" font-family="Georgia, serif" font-size="11.5" font-weight="bold" fill="#111111" text-anchor="middle">NUEVA GRANADA</text>
+            </svg>
+          </div>
+
+          <form id="login-form" onsubmit="handleLogin(event)" class="space-y-2.5" novalidate>
+            <div id="login-error" class="hidden bg-[#ffe6e6] border border-[#d00000] text-[#b00000] px-2.5 py-1.5 text-[11px] font-bold"></div>
+
+            <div>
+              <label id="login-user-label" for="login-user" class="block text-[#d00000] text-[11.5px] mb-1">
+                Ingrese su usuario del Gestor de Identidad : *
+              </label>
+              <input id="login-user" type="text" autocomplete="off" value="" class="univex-input-cream w-[230px]" />
+            </div>
+
+            <div>
+              <label for="login-pass" class="block text-[#d00000] text-[11.5px] mb-1">
+                Ingrese su clave: *
+              </label>
+              <input id="login-pass" type="password" autocomplete="off" value="" class="univex-input-cream w-[220px]" />
+            </div>
+
+            <div class="pt-1">
+              <div class="flex items-center gap-1.5 mb-1">
+                <canvas id="captcha-canvas" width="175" height="36" class="border border-gray-300 bg-white"></canvas>
+                <button type="button" onclick="generateCaptcha()" title="Generar nuevo código" class="text-[11px] text-gray-700 px-1.5 py-1 border border-gray-300 bg-white cursor-pointer hover:bg-gray-100">↻</button>
+              </div>
+              <label for="login-captcha" class="block text-[#222222] text-[11px] mb-1">
+                Ingrese el texto de la imagen de arriba
+              </label>
+              <input id="login-captcha" type="text" maxlength="6" autocomplete="off" value="" class="univex-input-pink w-[240px]" />
+            </div>
+
+            <div class="pt-1">
+              <button type="submit" class="univex-btn-green w-[180px] text-center">Ingresar</button>
+            </div>
+
+            <div class="pt-1">
+              <a href="javascript:void(0)" onclick="showToast('Redirigiendo al Gestor de Identidades UMNG (simulación).', 'info')" class="text-[#0000ee] underline text-[11px] block leading-tight w-[220px] text-center">
+                Ir a cambio y recuperación de clave del gestor de identidades
+              </a>
+            </div>
+
+            <div class="pt-3">
+              <button id="toggle-auth-mode-btn" type="button" onclick="toggleAuthMode()" class="univex-btn-dark">
+                Acceso por usuario/clave de univex
+              </button>
+            </div>
+
+            <div class="pt-2 text-center w-[190px] text-[11px] font-bold text-[#222222] leading-snug">
+              <div>Univex IV</div>
+              <div>2026</div>
+              <div>©</div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. PORTAL PRINCIPAL UNIVEX IV                                         -->
+  <!-- ===================================================================== -->
+  <div id="app-view" class="hidden min-h-screen flex flex-col">
+    <!-- Barra superior negra -->
+    <header class="portal-topbar">
+      <div class="flex items-center gap-2.5 overflow-hidden">
+        <button type="button" onclick="toggleSidebar()" class="text-white hover:text-gray-300 cursor-pointer flex-shrink-0" title="Mostrar/Ocultar menú">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <span class="truncate font-normal tracking-tight">
+          JENNIFER BONELO PERDOMO-6014496- [1,730 INGENIERIA EN MULTIM -Activo/Estudiante Regular]
+        </span>
+      </div>
+      <button type="button" onclick="logout()" class="text-white hover:underline cursor-pointer font-normal flex-shrink-0 ml-3">
+        Cerrar
+      </button>
+    </header>
+
+    <!-- Contenido principal con menú lateral izquierdo -->
+    <div class="portal-layout flex flex-1 p-2 gap-2.5 items-start">
+      <!-- Menú lateral izquierdo: Menú Ppal (16 botones) -->
+      <aside id="sidebar-panel" class="sidebar-panel flex-shrink-0">
+        <div class="sidebar-title">Menú Ppal</div>
+        <nav aria-label="Menú principal">
+          <button type="button" data-tab="programa" onclick="showTab('programa')" class="menu-btn">Seleccionar Programa</button>
+          <button type="button" data-tab="certificados" onclick="showTab('certificados')" class="menu-btn">Solicitud de Certificados Académicos</button>
+          <button type="button" data-tab="definitivas" onclick="showTab('definitivas')" class="menu-btn">Definitivas</button>
+          <button type="button" data-tab="parciales" onclick="showTab('parciales')" class="menu-btn">Parciales actuales</button>
+          <button type="button" data-tab="pazysalvo" onclick="showTab('pazysalvo')" class="menu-btn">Tramites de Paz y Salvo</button>
+          <button type="button" data-tab="horario" onclick="showTab('horario')" class="menu-btn">Horario Actual</button>
+          <button type="button" data-tab="eps" onclick="showTab('eps')" class="menu-btn">Información EPS</button>
+          <button type="button" data-tab="datos" onclick="showTab('datos')" class="menu-btn">Actualización de Datos</button>
+          <button type="button" data-tab="vacacionales" onclick="showTab('vacacionales')" class="menu-btn">Vacacionales</button>
+          <button type="button" data-tab="evaluacion" onclick="showTab('evaluacion')" class="menu-btn">Evaluación Profesoral</button>
+          <button type="button" data-tab="clave" onclick="showTab('clave')" class="menu-btn">Cambio de clave</button>
+          <button type="button" data-tab="reingreso" onclick="showTab('reingreso')" class="menu-btn">Reingreso</button>
+          <button type="button" data-tab="transferencias" onclick="showTab('transferencias')" class="menu-btn">Transferencias Internas</button>
+          <button type="button" data-tab="soltramites" onclick="showTab('soltramites')" class="menu-btn">Solicitud de tramites</button>
+          <button type="button" data-tab="construtramites" onclick="showTab('construtramites')" class="menu-btn">Consulta de tramites</button>
+          <button type="button" data-tab="recibos" onclick="showTab('recibos')" class="menu-btn">Todos los <span class="text-[#d00000]">Recibos</span> vigentes</button>
+        </nav>
+      </aside>
+
+      <!-- Área de vistas -->
+      <main class="flex-1 min-w-0">
+
+        <!-- 0. INICIO (Por defecto al ingresar) -->
+        <section id="tab-inicio" class="portal-tab">
+          <div class="wicket-panel">
+            <div class="wicket-panel-header">
+              <span class="wicket-panel-title">Información a tener en cuenta:</span>
+              <span class="wicket-watermark">Mensajes del Administrador</span>
+            </div>
+            <div class="p-3 bg-[#f9f9f9]">
+              <div class="border border-gray-300 bg-white px-3 py-2.5 text-[11px]">
+                <span class="text-[#0000cc]">Su jornada actual es:</span>
+                <span class="text-[#d00000] font-bold"> Diurna</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="wicket-panel">
+            <div class="wicket-panel-header">
+              <span class="wicket-panel-title">Mensajes del Administrador</span>
+            </div>
+            <div class="p-3">
+              <div class="wicket-table-wrap">
+                <table class="wicket-table">
+                  <thead>
+                    <tr>
+                      <th>Mensaje</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="white-space: normal; padding: 10px 12px; line-height: 1.55;">
+                        <p class="font-bold text-[12px] mb-2">Apertura plataforma solicitud de descuentos periodo académico 2027-1</p>
+                        <p class="mb-2"><span class="underline font-bold">Único plazo</span> del <strong>10 de septiembre al 13 de noviembre de 2026</strong> para los siguientes trámites:</p>
+                        <ol class="list-decimal ml-6 mb-3 space-y-0.5">
+                          <li>Proceso descuento de Institucionalidad</li>
+                          <li>Proceso descuento de Municipios</li>
+                          <li>Proceso descuento electoral Voto</li>
+                        </ol>
+                        <p class="mb-2">No serán tenidos en cuenta documentos enviados vía correo electrónico, deben ser cargados por esta plataforma.</p>
+                        <p>Para mayor información, consulte en la página web los requisitos que debe cumplir al realizar su solicitud:
+                          <a href="https://umng.edu.co/division/financiera/" target="_blank" rel="noopener noreferrer" class="text-[#0000ee] underline font-bold">https://umng.edu.co/division/financiera/</a>
+                        </p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="white-space: normal; padding: 5px 12px;">
+                        <a href="javascript:void(0)" class="text-[#0000ee] underline font-bold">Guía de la Carga Académica...</a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="white-space: normal; padding: 5px 12px;" class="text-[#d00000]">
+                        Envié su certificado de <strong>Institucionalidad</strong> en la opción de <strong>Solicitud de Tramites</strong>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="white-space: normal; padding: 5px 12px;" class="text-[#d00000]">
+                        Para que el recibo sea generado debe haber <strong>Aplicado la Carga</strong>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="white-space: normal; padding: 8px 12px; text-align: center;" class="text-[#008000] font-semibold">
+                        Por favor antes de pagar un recibo, descargue el más reciente de la plataforma correspondiente, en algunos casos los recibos deben ser recalculados y los datos pueden variar. Gracias.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="white-space: normal; padding: 5px 12px;">
+                        El sistema aproxima la nota a 300, a partir de 295
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="white-space: normal; padding: 6px 12px; text-align: center; background-color: #efefef;">
+                        Tenga en cuenta que para ver información detallada o anexa de algún registro debe seleccionarlo en la tabla:
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 1. SELECCIONAR PROGRAMA -->
+        <section id="tab-programa" class="portal-tab hidden">
+          <div class="wicket-panel">
+            <div class="wicket-panel-header">
+              <span class="wicket-panel-title">Seleccione el programa que desea visualizar</span>
+              <span class="wicket-watermark">Selección de Cursos/Programas</span>
+            </div>
+            <div class="p-3">
+              <div class="wicket-table-wrap">
+                <div class="wicket-pager">
+                  <button type="button" class="pager-btn">|&lt;&lt;</button>
+                  <button type="button" class="pager-btn">&lt;</button>
+                  <span class="font-bold px-1">1</span>
+                  <button type="button" class="pager-btn">&gt;</button>
+                  <button type="button" class="pager-btn">&gt;&gt;|</button>
+                  <span class="mx-1">1-1/1Pág</span>
+                  <button type="button" class="pager-btn active">10</button>
+                  <button type="button" class="pager-btn">25</button>
+                  <button type="button" class="pager-btn">90</button>
+                  <button type="button" class="pager-btn">Txt</button>
+                  <span class="inline-flex items-center border border-green-700 bg-green-600 text-white px-1.5 py-0.5 text-[10px]">🔍</span>
+                  <input type="text" class="univex-input-mint w-28" readonly />
+                </div>
+                <table class="wicket-table">
+                  <thead>
+                    <tr>
+                      <th>Sel</th>
+                      <th>Seleccionar</th>
+                      <th>¿Activo?</th>
+                      <th>Programa</th>
+                      <th>Código</th>
+                      <th>Nombre</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>►</td>
+                      <td>
+                        <a href="javascript:void(0)" onclick="showTab('inicio')" class="text-[#222222] underline">🔗 Seleccionar</a>
+                      </td>
+                      <td class="bg-[#e6e6ff] font-semibold">Si</td>
+                      <td>INGENIERIA EN MULTIMEDIA (CAMPUS NG CAJICÁ)</td>
+                      <td>6014496</td>
+                      <td>BONELO PERDOMO JENNIFER(6014496)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. SOLICITUD DE CERTIFICADOS ACADÉMICOS -->
+        <section id="tab-certificados" class="portal-tab hidden">
+          <div class="wicket-panel">
+            <div class="wicket-panel-header">
+              <span class="wicket-panel-title">Certificaciones expedidas</span>
+              <span class="wicket-watermark">Solicitud y Consulta Certificados</span>
+            </div>
+            <div class="p-3">
+              <div class="wicket-table-wrap">
+                <div class="wicket-pager">
+                  <button type="button" class="pager-btn">|&lt;&lt;</button>
+                  <button type="button" class="pager-btn">&lt;</button>
+                  <span class="font-bold px-1">1</span>
+                  <button type="button" class="pager-btn">&gt;</button>
+                  <button type="button" class="pager-btn">&gt;&gt;|</button>
+                  <span class="mx-1">1-1/1Pág</span>
+                  <button type="button" class="pager-btn active">10</button>
+                  <button type="button" class="pager-btn">25</button>
+                  <button type="button" class="pager-btn">90</button>
+                  <button type="button" class="pager-btn">Txt</button>
+                  <span class="inline-flex items-center border border-green-700 bg-green-600 text-white px-1.5 py-0.5 text-[10px]">🔍</span>
+                  <input type="text" class="univex-input-mint w-28" readonly />
+                </div>
+                <div class="border border-[#3c5488] bg-[#f8f9fc] m-2 px-3 py-1 text-[11px] font-bold text-[#222222]">
+                  ⌄ Solicitar certificado
+                </div>
+                <table class="wicket-table">
+                  <thead>
+                    <tr>
+                      <th>Sel</th>
+                      <th>Recibo</th>
+                      <th>Descargar Certificado</th>
+                      <th>Pedir Revisión</th>
+                      <th>Nombre del Certificado</th>
+                      <th>Fecha Solicitud</th>
+                      <th>Fecha generado</th>
+                      <th>Información adicional</th>
+                      <th>Dato Anexo - Periodo</th>
+                      <th>Estado Solicitud</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>►</td>
+                      <td>Recibo</td>
+                      <td>Descargar Certificado</td>
+                      <td>Pedir Revisión</td>
+                      <td style="white-space: normal;">Certificado de Estudios General Pregrado-GENERACIÓN AUTOMÁTICA</td>
+                      <td>13/05/2025</td>
+                      <td>14/05/2025</td>
+                      <td></td>
+                      <td class="bg-[#fff2b2]">SIN DATO ANEXO</td>
+                      <td class="bg-[#d6f5f5]">Descargado</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. DEFINITIVAS (SOLO LECTURA ESTRICTA) -->
+        <section id="tab-definitivas" class="portal-tab hidden">
+          <div class="wicket-panel">
+            <div class="wicket-panel-header">
+              <span class="wicket-panel-title">Calificaciones Definitivas</span>
+              <span class="wicket-watermark">Consulta de Calificaciones</span>
+            </div>
+            <div class="p-3">
+              <div class="wicket-table-wrap">
+                <!-- Barra de paginación y filtro -->
+                <div class="wicket-pager">
+                  <button type="button" onclick="setDefPage(1)" class="pager-btn">|&lt;&lt;</button>
+                  <button type="button" onclick="setDefPage(Math.max(1, defState.page - 1))" class="pager-btn">&lt;</button>
+                  <button type="button" onclick="setDefPage(1)" id="def-p1" class="pager-btn active">1</button>
+                  <button type="button" onclick="setDefPage(2)" id="def-p2" class="pager-btn">2</button>
+                  <button type="button" onclick="setDefPage(defState.page + 1)" class="pager-btn">&gt;</button>
+                  <button type="button" onclick="setDefPage(99)" class="pager-btn">&gt;&gt;|</button>
+                  <span id="def-range-label" class="mx-1">1-20/20Pág</span>
+                  <button type="button" onclick="setDefPageSize(10)" id="def-sz-10" class="pager-btn">10</button>
+                  <button type="button" onclick="setDefPageSize(25)" id="def-sz-25" class="pager-btn active">25</button>
+                  <button type="button" onclick="setDefPageSize(90)" id="def-sz-90" class="pager-btn">90</button>
+                  <button type="button" class="pager-btn">Txt</button>
+                  <span class="inline-flex items-center border border-green-700 bg-green-600 text-white px-1.5 py-0.5 text-[10px]">🔍</span>
+                  <input id="def-search" type="text" oninput="defState.page=1; renderDefinitivas();" placeholder="" class="univex-input-mint w-32" />
+                </div>
+
+                <!-- Promedio General Acumulado fijo -->
+                <div class="border border-gray-300 bg-[#f6f6f6] mx-2 my-2 px-2.5 py-1 text-[11px]">
+                  Promedio General Acumulado: <span class="text-[#0000cc] font-bold">3.57</span>
+                </div>
+
+                <!-- Tabla exacta de Calificaciones Definitivas -->
+                <table class="wicket-table">
+                  <thead>
+                    <tr>
+                      <th>Sel</th>
+                      <th>Año</th>
+                      <th>Periodo</th>
+                      <th>Nivel</th>
+                      <th>Cód.Asig</th>
+                      <th>Asignatura</th>
+                      <th>Origen</th>
+                      <th>Credito</th>
+                      <th>Nota</th>
+                    </tr>
+                  </thead>
+                  <tbody id="definitivas-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pie con flecha curva y título gris "Calificaciones Parciales" -->
+          <div class="flex items-center gap-3 pl-2 mt-2">
+            <svg width="26" height="30" viewBox="0 0 26 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M18 28 C10 24 8 15 10 6" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M4 11 L10 4 L16 11" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="flex-1 bg-[#f0f0f0] border border-gray-300 px-3 py-1.5 text-[15px] font-bold text-[#a0a0a0]">
+              Calificaciones Parciales
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. PARCIALES ACTUALES -->
+        <section id="tab-parciales" class="portal-tab hidden">
+          <div class="wicket-panel">
+            <div class="wicket-panel-header">
+              <span class="wicket-panel-title">No existe periodo activo con carga académica actual.</span>
+              <span class="wicket-watermark">Consulta de Notas Parciales Actuales</span>
+            </div>
+            <div class="p-3">
+              <div class="wicket-table-wrap">
+                <div class="wicket-pager">
+                  <button type="button" class="pager-btn">|&lt;&lt;</button>
+                  <button type="button" class="pager-btn">&lt;</button>
+                  <button type="button" class="pager-btn">&gt;</button>
+                  <button type="button" class="pager-btn">&gt;&gt;|</button>
+                  <span class="mx-1">1-0/0Pág</span>
+                  <button type="button" class="pager-btn active">10</button>
+                  <button type="button" class="pager-btn">25</button>
+                  <button type="button" class="pager-btn">90</button>
+                  <span class="inline-flex items-center border border-green-700 bg-green-600 text-white px-1.5 py-0.5 text-[10px]">🔍</span>
+                  <input type="text" class="univex-input-mint w-28" readonly />
+                </div>
+                <div class="p-2 border-b border-gray-300 bg-[#f6f6f6]">
+                  <button type="button" onclick="showToast('No hay notas parciales para exportar en PDF.', 'info')" class="univex-btn-green w-[150px]" style="text-decoration:none;">PDF</button>
+                </div>
+                <table class="wicket-table">
+                  <thead>
+                    <tr>
+                      <th>Sel</th>
+                      <th>Asignatura</th>
+                      <th>Grupo</th>
+                      <th>Momento</th>
+                      <th>Nota</th>
+                      <th>¿Aprobada?</th>
+                      <th>¿Presentada?</th>
+                      <th>Fallas</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td colspan="8" class="text-center text-gray-500 py-3">Sin registros</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. TRAMITES DE PAZ Y SALVO -->
+        <section id="tab-pazysalvo" class="portal-tab hidden">
+          <div class="py-6 text-center font-bold text-[15px] text-[#222222]" style="font-family: Georgia, serif;">
+            ISHTPS02.Periodo de inscripciones se encuentra cerrado
+          </div>
+        </section>
+
+        <!-- 6. HORARIO ACTUAL -->
+        <section id="tab-horario" class="portal-tab hidden">
+          <div class="wicket-panel">
+            <div class="wicket-panel-header">
+              <span class="wicket-panel-title">Horario en tabla</span>
+              <span class="wicket-watermark">Horario Actual</span>
+            </div>
+            <div class="p-3">
+              <div class="wicket-table-wrap">
+                <table class="w-full border-collapse text-[11px] text-center min-w-[640px]">
+                  <thead>
+                    <tr>
+                      <th class="bg-[#ff9900] border border-gray-400 px-2 py-1 text-[#111111] w-28">Hor/Día</th>
+                      <th class="bg-[#ffea00] border border-gray-400 px-2 py-1 text-[#111111]">Lunes</th>
+                      <th class="bg-[#ffea00] border border-gray-400 px-2 py-1 text-[#111111]">Martes</th>
+                      <th class="bg-[#ffea00] border border-gray-400 px-2 py-1 text-[#111111]">Miércoles</th>
+                      <th class="bg-[#ffea00] border border-gray-400 px-2 py-1 text-[#111111]">Jueves</th>
+                      <th class="bg-[#ffea00] border border-gray-400 px-2 py-1 text-[#111111]">Viernes</th>
+                      <th class="bg-[#ffea00] border border-gray-400 px-2 py-1 text-[#111111]">Sábado</th>
+                    </tr>
+                  </thead>
+                  <tbody id="horario-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. INFORMACIÓN EPS (INTERACTIVA) -->
+        <section id="tab-eps" class="portal-tab hidden">
+          <div class="wicket-panel">
+            <div class="wicket-panel-header">
+              <span class="wicket-panel-title">Información sobre la EPS</span>
+              <span class="wicket-watermark">Actualizar Datos EPS</span>
+            </div>
+            <div class="p-4">
+              <form id="eps-form" onsubmit="saveEpsChanges(event)" class="border border-gray-300 bg-[#f7f7f7] p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-2">
+                  <div class="inline-block bg-white border border-gray-300 px-2 py-0.5 text-[#d00000] font-bold text-[11px]">
+                    EPS a la que esta afiliado: *
+                  </div>
+                  <div>
+                    <label for="eps-filter" class="block text-[11px] mb-1">Filtrar por nombre (3 letras como mínimo)</label>
+                    <input id="eps-filter" type="text" oninput="filterEpsOptions()" placeholder="Ej: SAN, SUR, NUE..." class="univex-input-mint w-full mb-1.5" />
+                    <select id="eps-select" class="univex-input-cream w-full"></select>
+                  </div>
+                  <div class="pt-1">
+                    <button type="submit" class="univex-btn-green px-6 py-1.5" style="text-decoration:none;">Guardar Cambios</button>
+                  </div>
+                </div>
+                <div class="flex flex-col justify-between space-y-3 text-[11px]">
+                  <label class="flex items-center gap-2 text-[#d00000] font-bold cursor-pointer">
+                    <input id="eps-beneficiary" type="checkbox" checked class="accent-[#0066cc] cursor-pointer" />
+                    <span>¿Es beneficiario de sus padres? *</span>
+                  </label>
+                  <p class="text-gray-700 leading-snug">
+                    Recuerde que Usted se hace responsable de la veracidad de la información aquí registrada, misma que se validará en el Sistema General de Seguridad Social en salud.
+                  </p>
+                </div>
+              </form>
+              <div id="eps-status-bar" class="hidden mt-2 bg-[#e8f5e9] border border-green-300 text-green-900 px-3 py-1.5 text-[11px] font-semibold"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. ACTUALIZACIÓN DE DATOS (INTERACTIVA) -->
+        <section id="tab-datos" class="portal-tab hidden">
+          <div class="wicket-panel">
+            <div class="wicket-panel-header">
+              <span class="wicket-panel-title">Actualizar el dato:</span>
+              <span class="wicket-watermark">Actualizar Datos EPS</span>
+            </div>
+            <div class="p-4">
+              <form id="datos-form" onsubmit="saveDatosChanges(event)" class="border border-gray-300 bg-[#f7f7f7] p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-3">
+                  <div>
+                    <label for="datos-fecha" class="block text-[11px] mb-1">Fecha de expedición del documento</label>
+                    <input id="datos-fecha" type="date" value="2024-12-03" class="univex-input-cream w-full" />
+                  </div>
+                  <button type="submit" class="w-full px-4 py-1.5 border border-gray-400 bg-gradient-to-b from-white to-gray-200 hover:to-gray-300 font-bold text-[11px] underline cursor-pointer">
+                    Aplicar Cambios
+                  </button>
+                </div>
+                <div class="border border-gray-300 p-3 bg-[#f7f7f7] space-y-1.5">
+                  <div class="text-[11px] font-bold">Municipio de Expedición del documento</div>
+                  <label for="municipio-filter" class="block text-[11px]">Buscar por nombre</label>
+                  <input id="municipio-filter" type="text" oninput="filterMunicipioOptions()" placeholder="Ej: BOG, CAJ, TES..." class="univex-input-mint w-full" />
+                  <select id="municipio-select" class="univex-input-cream w-full"></select>
+                </div>
+              </form>
+              <div id="datos-status-bar" class="hidden mt-2 bg-[#e8f5e9] border border-green-300 text-green-900 px-3 py-1.5 text-[11px] font-semibold"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. VACACIONALES -->
+        <section id="tab-vacacionales" class="portal-tab hidden">
+          <div class="wicket-panel">
+            <div class="wicket-panel-header">
+              <span class="wicket-panel-title">Inscripción a Vacacionales</span>
+              <span class="wicket-watermark">Inscribir/Consultar Vacacionales</span>
+            </div>
+            <div class="p-3">
+              <div class="wicket-table-wrap">
+                <table class="wicket-table">
+                  <thead>
+                    <tr>
+                      <th>Sel</th>
+                      <th>Cancelar inscripción</th>
+                      <th>Recibo</th>
+                      <th>Cód.Asignatura</th>
+                      <th>Nombre de la Asignatura</th>
+                      <th>Estado</th>
+                      <th>Concepto Sistema</th>
+                      <th>Causal</th>
+                      <th>Descripción</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td colspan="9" class="text-center text-gray-500 py-3">Sin registros</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. EVALUACIÓN PROFESORAL -->
+        <section id="tab-evaluacion" class="portal-tab hidden">
+          <div class="wicket-panel">
+            <div class="wicket-panel-header">
+              <span class="wicket-panel-title">Evaluación - Captura</span>
+              <span class="wicket-watermark">Evaluación Docente</span>
+            </div>
+            <div class="p-4">
+              <div class="border border-gray-300 bg-[#f7f7f7] p-4 space-y-3">
+                <div class="inline-block bg-white border border-gray-300 px-2 py-0.5 font-bold text-[11px]">
+                  Evaluaciones Pendientes por responder
+                </div>
+                <div>
+                  <label class="block text-[11px] mb-1">Buscar texto</label>
+                  <input type="text" class="univex-input-mint w-full max-w-md mb-1.5" />
+                  <select class="univex-input-cream w-full max-w-md">
+                    <option value="">--Seleccione un dato--</option>
+                    <option value="none">No hay evaluaciones pendientes para este periodo</option>
+                  </select>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-start pt-1">
+                  <div>
+                    <label class="block text-[11px] mb-1">Observación</label>
+                    <textarea rows="3" class="w-full border border-gray-400 bg-[#b5aa78] p-1.5 text-[11px]"></textarea>
+                  </div>
+                  <div class="pt-4">
+                    <button type="button" onclick="showToast('Evaluación guardada correctamente (simulación).', 'info')" class="univex-btn-green w-full py-1.5" style="text-decoration:none;">
+                      Guardar respuestas
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. CAMBIO DE CLAVE -->
+        <section id="tab-clave" class="portal-tab hidden">
+          <div class="wicket-panel">
+            <div class="wicket-panel-header">
+              <span class="wicket-panel-title">Cambio de Contraseña</span>
+              <span class="wicket-watermark">Cambio de Clave para Acceso por Univex.</span>
+            </div>
+            <div class="p-4">
+              <form onsubmit="handlePasswordChange(event)" class="border border-gray-300 bg-[#f7f7f7] p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-3">
+                  <div>
+                    <label class="block text-[11px] mb-1">Clave Actual</label>
+                    <input type="password" class="univex-input-cream w-full" />
+                  </div>
+                  <button type="submit" class="univex-btn-green w-full py-1.5">Cambiar contraseña</button>
+                </div>
+                <div class="space-y-3">
+                  <div>
+                    <label class="block text-[11px] mb-1">Clave Nueva</label>
+                    <input type="password" class="univex-input-cream w-full" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] mb-1">Clave de confirmación</label>
+                    <input type="password" class="univex-input-cream w-full" />
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 12. REINGRESO -->
+        <section id="tab-reingreso" class="portal-tab hidden">
+          <div class="wicket-panel">
+            <div class="wicket-panel-header">
+              <span class="wicket-panel-title">Tenga en Cuenta:</span>
+              <span class="wicket-watermark">Proceso de Reingreso ....</span>
+            </div>
+            <div class="p-4">
+              <div class="orange-alert-bar">
+                IRF14::477::No existen periodos activos para procesos de reingreso a este programa
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 13. TRANSFERENCIAS INTERNAS -->
+        <section id="tab-transferencias" class="portal-tab hidden">
+          <div class="wicket-panel">
+            <div class="wicket-panel-header">
+              <span class="wicket-panel-title">Información</span>
+              <span class="wicket-watermark">Proceso de Traslados Internos</span>
+            </div>
+            <div class="p-4">
+              <div class="orange-alert-bar">
+                IFF11::315822:: Periodo cerrado para realizar inscripciones de traslados internos ...
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 14. SOLICITUD DE TRAMITES -->
+        <section id="tab-soltramites" class="portal-tab hidden">
+          <div class="wicket-panel">
+            <div class="wicket-panel-header">
+              <span class="wicket-panel-title">Solicitud de Tramites</span>
+              <span class="wicket-watermark">Iniciar Trámite</span>
+            </div>
+            <div class="p-4">
+              <div class="border border-gray-300 bg-[#f7f7f7] p-4 space-y-2">
+                <div class="inline-block bg-white border border-gray-300 px-2 py-0.5 font-bold text-[11px]">
+                  Tipo de trámite
+                </div>
+                <div>
+                  <label class="block text-[11px] mb-1">Nombre:</label>
+                  <input type="text" class="univex-input-mint w-full mb-1.5" />
+                  <select id="tramite-select" onchange="onSelectTramite()" class="univex-input-cream w-full">
+                    <option value="">--Seleccione un dato--</option>
+                    <option>FACULTAD DERECHO CAMPUS_EXAMEN PREPARATORIO PREGRADO PRIVADO I</option>
+                    <option>FACULTAD DERECHO CAMPUS_EXAMEN PREPARATORIO PREGRADO PRIVADO II</option>
+                    <option>FACULTAD DERECHO CALLE 100_EXAMEN PREPARATORIO LABORAL</option>
+                    <option>FACULTAD DERECHO CALLE 100_EXAMEN PREPARATORIO PENAL</option>
+                    <option>6. Certificacion Financiera (por criterios-cada una)</option>
+                    <option>7. Certificacion Financiera (por criterios-cada una) extraordinaria</option>
+                    <option>CONVENIO FISCALIA</option>
+                  </select>
+                </div>
+                <div class="text-center text-[11px] pt-1">&lt;--- Elija un trámite</div>
+                <div id="tramite-bar" class="bg-[#d94436] text-white px-2.5 py-1 text-[11px] min-h-[20px]">-</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 15. CONSULTA DE TRAMITES -->
+        <section id="tab-construtramites" class="portal-tab hidden">
+          <div class="wicket-panel">
+            <div class="wicket-panel-header">
+              <span class="wicket-panel-title">&nbsp;</span>
+              <span class="wicket-watermark">Trámites del Estudiante</span>
+            </div>
+            <div class="p-4">
+              <div class="border border-gray-300 bg-[#f7f7f7] p-3 space-y-2">
+                <div class="flex justify-end">
+                  <button type="button" onclick="showToast('No hay trámites entregados registrados.', 'info')" class="px-4 py-1 border border-gray-400 bg-gradient-to-b from-white to-gray-200 hover:to-gray-300 text-[11px] underline cursor-pointer">
+                    Mostrar trámites entregados
+                  </button>
+                </div>
+                <div class="bg-[#0073b7] text-white font-bold px-3 py-1.5 text-[11px]">
+                  No tiene trámites activos
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 16. TODOS LOS RECIBOS VIGENTES -->
+        <section id="tab-recibos" class="portal-tab hidden">
+          <div class="wicket-panel">
+            <div class="wicket-panel-header">
+              <span class="wicket-panel-title">Facturas de Pago asociadas al documento</span>
+              <span class="wicket-watermark">Recibos (Facturas) de Pago</span>
+            </div>
+            <div class="p-3">
+              <div class="wicket-table-wrap">
+                <div class="wicket-pager">
+                  <button type="button" class="pager-btn">|&lt;&lt;</button>
+                  <button type="button" class="pager-btn">&lt;</button>
+                  <button type="button" class="pager-btn">&gt;</button>
+                  <button type="button" class="pager-btn">&gt;&gt;|</button>
+                  <span class="mx-1">1-0/0Pág</span>
+                  <button type="button" class="pager-btn active">10</button>
+                  <button type="button" class="pager-btn">25</button>
+                  <button type="button" class="pager-btn">90</button>
+                  <button type="button" class="pager-btn">Txt</button>
+                  <span class="inline-flex items-center border border-green-700 bg-green-600 text-white px-1.5 py-0.5 text-[10px]">🔍</span>
+                  <input type="text" class="univex-input-mint w-28" readonly />
+                </div>
+                <table class="wicket-table">
+                  <thead>
+                    <tr>
+                      <th>Sel</th>
+                      <th>Descargar Recibo</th>
+                      <th>Valor Base</th>
+                      <th>Valor Final</th>
+                      <th>¿Fue hecho el pago?</th>
+                      <th>Orden de pago</th>
+                      <th>Nombre Completo Persona</th>
+                      <th>Saldo Pago de Cuenta</th>
+                      <th>Nombre Programa</th>
+                      <th>Año - Período</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td colspan="10" class="text-center text-gray-500 py-3">Sin registros</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // --- CREDENCIALES ESTRICTAS ---
+    const VALID_USER = 'est.jennifer.bonelo';
+    const VALID_PASS = 'yeyi165544';
+
+    // --- 20 MATERIAS EXACTAS (SOLO LECTURA) ---
+    const DEFINITIVAS_DATA = [
+      // 2026-2
+      { anio: '2.026', periodo: 2, nivel: 3, cod: '10013', asig: 'Cálculo Integral', origen: 'Normal', credito: 4, nota: 3.5 },
+      { anio: '2.026', periodo: 2, nivel: 4, cod: '14117', asig: 'Programación 4', origen: 'Normal', credito: 3, nota: 4.0 },
+      { anio: '2.026', periodo: 2, nivel: 4, cod: '100204', asig: 'Fisica (Calor y Ondas)', origen: 'Normal', credito: 4, nota: 4.5 },
+      { anio: '2.026', periodo: 2, nivel: 4, cod: '1001072', asig: 'Álgebra Lineal 2', origen: 'Normal', credito: 3, nota: 3.7 },
+      { anio: '2.026', periodo: 2, nivel: 3, cod: '17008', asig: 'Taller digital', origen: 'Normal', credito: 2, nota: 4.1 },
+      // 2026-1
+      { anio: '2.026', periodo: 1, nivel: 3, cod: '100203', asig: 'Física de Electricidad y Magnetismo', origen: 'Normal', credito: 4, nota: 3.4 },
+      { anio: '2.026', periodo: 1, nivel: 2, cod: '100102', asig: 'Cálculo Diferencial', origen: 'Normal', credito: 4, nota: 3.3 },
+      { anio: '2.026', periodo: 1, nivel: 2, cod: '1001071', asig: 'Álgebra Lineal', origen: 'Normal', credito: 3, nota: 3.3 },
+      { anio: '2.026', periodo: 1, nivel: 3, cod: '12106', asig: 'Programación 3', origen: 'Normal', credito: 3, nota: 3.6 },
+      { anio: '2.026', periodo: 1, nivel: 3, cod: '17005', asig: 'Historia del Arte', origen: 'Normal', credito: 2, nota: 3.7 },
+      // 2025-2
+      { anio: '2.025', periodo: 2, nivel: 2, cod: '1002013', asig: 'Física (Mecánica)', origen: 'Normal', credito: 4, nota: 3.3 },
+      { anio: '2.025', periodo: 2, nivel: 2, cod: '10103', asig: 'Programación 2', origen: 'Normal', credito: 3, nota: 3.5 },
+      { anio: '2.025', periodo: 2, nivel: 2, cod: '1003061', asig: 'Extensión Cultural y Deportiva', origen: 'Normal', credito: 0, nota: 3.0 },
+      { anio: '2.025', periodo: 2, nivel: 1, cod: '100101', asig: 'Matemáticas Básicas', origen: 'Normal', credito: 4, nota: 3.3 },
+      { anio: '2.025', periodo: 2, nivel: 2, cod: '1135', asig: 'Química', origen: 'Normal', credito: 4, nota: 3.7 },
+      // 2025-1
+      { anio: '2.025', periodo: 1, nivel: 1, cod: '100301', asig: 'Ética', origen: 'Normal', credito: 2, nota: 4.3 },
+      { anio: '2.025', periodo: 1, nivel: 1, cod: '101001', asig: 'Programación 1', origen: 'Normal', credito: 3, nota: 3.4 },
+      { anio: '2.025', periodo: 1, nivel: 1, cod: '100101', asig: 'Matemáticas Básicas', origen: 'Normal', credito: 4, nota: 2.8 },
+      { anio: '2.025', periodo: 1, nivel: 1, cod: '24024', asig: 'Metodología de la Investigación', origen: 'Normal', credito: 2, nota: 3.5 },
+      { anio: '2.025', periodo: 1, nivel: 1, cod: '1137', asig: 'Expresión Gráfica', origen: 'Normal', credito: 2, nota: 3.4 }
+    ];
+
+    const EPS_LIST = [
+      'ALIANSALUD EPS',
+      'ASMET SALUD EPS',
+      'CAFAM',
+      'CAJACOPI EPS',
+      'CAPITAL SALUD EPS',
+      'CAPRESOCA EPS',
+      'COMFAORIENTE',
+      'COMPENSAR E.P.S.',
+      'COOSALUD EPS',
+      'DIRECCION DE SANIDAD NAVAL',
+      'EMSSANAR EPS',
+      'FAMISANAR E.P.S.',
+      'MALLAMAS EPSI',
+      'MUTUAL SER EPS',
+      'NUEVA EPS S.A.',
+      'SALUD TOTAL E.P.S.',
+      'SANITAS',
+      'SAVIA SALUD EPS',
+      'SOS SERVICIO OCCIDENTAL DE SALUD',
+      'SURA'
+    ];
+
+    const MUNICIPIOS_LIST = [
+      'AGUAZUL - CASANARE',
+      'ARMENIA - QUINDÍO',
+      'BARRANQUILLA - ATLÁNTICO',
+      'BOGOTÁ D.C.',
+      'BUCARAMANGA - SANTANDER',
+      'CAJICÁ - CUNDINAMARCA',
+      'CALI - VALLE DEL CAUCA',
+      'CARTAGENA - BOLÍVAR',
+      'CHÍA - CUNDINAMARCA',
+      'CÚCUTA - NORTE DE SANTANDER',
+      'IBAGUÉ - TOLIMA',
+      'MANIZALES - CALDAS',
+      'MEDELLÍN - ANTIOQUIA',
+      'NEIVA - HUILA',
+      'PEREIRA - RISARALDA',
+      'SANTA MARTA - MAGDALENA',
+      'SOACHA - CUNDINAMARCA',
+      'TESALIA - HUILA',
+      'TUNJA - BOYACÁ',
+      'VILLAVICENCIO - META',
+      'YOPAL - CASANARE',
+      'ZIPAQUIRÁ - CUNDINAMARCA'
+    ];
+
+    const defState = {
+      page: 1,
+      pageSize: 25
+    };
+
+    const studentState = {
+      eps: 'DIRECCION DE SANIDAD NAVAL',
+      beneficiary: true,
+      fechaExpedicion: '2024-12-03',
+      municipioExpedicion: 'TESALIA - HUILA'
+    };
+
+    let currentCaptcha = '';
+    let isDirectoryAuth = true;
+    let toastTimer = null;
+
+    // --- TOAST ---
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      box.textContent = msg;
+      box.className = 'fixed bottom-4 right-4 z-50 px-4 py-2 text-[11px] font-bold rounded border shadow-md ';
+      if (type === 'success') {
+        box.className += 'bg-[#e8f5e9] border-green-500 text-green-900';
+      } else if (type === 'error') {
+        box.className += 'bg-[#ffe6e6] border-red-500 text-red-900';
+      } else {
+        box.className += 'bg-[#e8f0fe] border-blue-500 text-blue-900';
+      }
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 3500);
+    }
+
+    // --- CAPTCHA & LOGIN ---
+    function generateCaptcha() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      currentCaptcha = Array.from({ length: 5 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+      const canvas = document.getElementById('captcha-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < 6; i++) {
+        ctx.strokeStyle = i % 2 === 0 ? '#b8c4d9' : '#d6b8b8';
+        ctx.beginPath();
+        ctx.moveTo(Math.random() * canvas.width, Math.random() * canvas.height);
+        ctx.lineTo(Math.random() * canvas.width, Math.random() * canvas.height);
+        ctx.stroke();
+      }
+
+      for (let i = 0; i < currentCaptcha.length; i++) {
+        ctx.save();
+        ctx.translate(18 + i * 29, 25);
+        ctx.rotate((Math.random() * 0.28) - 0.14);
+        ctx.font = 'bold 20px "Courier New", monospace';
+        ctx.fillStyle = i % 2 === 0 ? '#1b365d' : '#333333';
+        ctx.fillText(currentCaptcha[i], 0, 0);
+        ctx.restore();
+      }
+    }
+
+    function showLoginError(message) {
+      const errBox = document.getElementById('login-error');
+      if (!errBox) return;
+      errBox.textContent = message;
+      errBox.classList.remove('hidden');
+    }
+
+    function clearLoginError() {
+      const errBox = document.getElementById('login-error');
+      if (!errBox) return;
+      errBox.textContent = '';
+      errBox.classList.add('hidden');
+    }
+
+    function toggleAuthMode() {
+      isDirectoryAuth = !isDirectoryAuth;
+      document.getElementById('auth-mode-banner').textContent = isDirectoryAuth
+        ? 'Acceso por DIRECTORIO ACTIVO'
+        : 'Acceso por USUARIO / CLAVE DE UNIVEX';
+      document.getElementById('login-user-label').textContent = isDirectoryAuth
+        ? 'Ingrese su usuario del Gestor de Identidad : *'
+        : 'Ingrese su código o usuario de UniveX : *';
+      document.getElementById('toggle-auth-mode-btn').textContent = isDirectoryAuth
+        ? 'Acceso por usuario/clave de univex'
+        : 'Acceso por Directorio Activo';
+    }
+
+    function handleLogin(e) {
+      if (e) e.preventDefault();
+      clearLoginError();
+
+      const userVal = (document.getElementById('login-user').value || '').trim();
+      const passVal = document.getElementById('login-pass').value || '';
+      const captchaVal = (document.getElementById('login-captcha').value || '').trim().toUpperCase();
+
+      if (!userVal || !passVal) {
+        showLoginError('Debe ingresar su usuario y contraseña para continuar.');
+        return;
+      }
+
+      if (userVal !== VALID_USER || passVal !== VALID_PASS) {
+        showLoginError('Usuario o contraseña incorrectos. Verifique sus credenciales e intente nuevamente.');
+        generateCaptcha();
+        document.getElementById('login-captcha').value = '';
+        return;
+      }
+
+      if (!captchaVal || captchaVal !== currentCaptcha.toUpperCase()) {
+        showLoginError('El texto de la imagen (captcha) no coincide o está vacío.');
+        generateCaptcha();
+        document.getElementById('login-captcha').value = '';
+        return;
+      }
+
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('app-view').classList.remove('hidden');
+      showTab('inicio');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function logout() {
+      document.getElementById('app-view').classList.add('hidden');
+      document.getElementById('login-view').classList.remove('hidden');
+      document.getElementById('login-user').value = '';
+      document.getElementById('login-pass').value = '';
+      document.getElementById('login-captcha').value = '';
+      clearLoginError();
+      generateCaptcha();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    // --- NAVEGACIÓN ---
+    function toggleSidebar() {
+      const sb = document.getElementById('sidebar-panel');
+      if (sb) sb.classList.toggle('hidden');
+    }
+
+    function showTab(tabKey) {
+      document.querySelectorAll('.portal-tab').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabKey);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.menu-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabKey);
+      });
+    }
+
+    // --- DEFINITIVAS (SOLO LECTURA) ---
+    function setDefPage(p) {
+      const filtered = getFilteredDefinitivas();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / defState.pageSize));
+      defState.page = Math.min(Math.max(1, p), totalPages);
+      renderDefinitivas();
+    }
+
+    function setDefPageSize(sz) {
+      defState.pageSize = sz;
+      defState.page = 1;
+      [10, 25, 90].forEach(n => {
+        const b = document.getElementById('def-sz-' + n);
+        if (b) b.classList.toggle('active', n === sz);
+      });
+      renderDefinitivas();
+    }
+
+    function getFilteredDefinitivas() {
+      const q = (document.getElementById('def-search')?.value || '').trim().toUpperCase();
+      if (!q) return DEFINITIVAS_DATA;
+      return DEFINITIVAS_DATA.filter(item =>
+        item.asig.toUpperCase().includes(q) ||
+        item.cod.toUpperCase().includes(q) ||
+        item.anio.includes(q)
+      );
+    }
+
+    function renderDefinitivas() {
+      const tbody = document.getElementById('definitivas-tbody');
+      if (!tbody) return;
+
+      const filtered = getFilteredDefinitivas();
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / defState.pageSize));
+      if (defState.page > totalPages) defState.page = totalPages;
+
+      const startIdx = (defState.page - 1) * defState.pageSize;
+      const pageItems = filtered.slice(startIdx, startIdx + defState.pageSize);
+
+      const startLabel = total === 0 ? 0 : startIdx + 1;
+      const endLabel = Math.min(startIdx + defState.pageSize, total);
+      document.getElementById('def-range-label').textContent = `${startLabel}-${endLabel}/${total}Pág`;
+
+      document.getElementById('def-p1').classList.toggle('active', defState.page === 1);
+      document.getElementById('def-p2').classList.toggle('active', defState.page === 2);
+
+      if (!pageItems.length) {
+        tbody.innerHTML = '<tr><td colspan="9" class="text-center text-gray-500 py-3">Sin registros que coincidan</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = pageItems.map(item => `
+        <tr>
+          <td>►</td>
+          <td>${item.anio}</td>
+          <td>${item.periodo}</td>
+          <td>${item.nivel}</td>
+          <td>${item.cod}</td>
+          <td>${item.asig}</td>
+          <td>${item.origen}</td>
+          <td>${item.credito}</td>
+          <td>${item.nota.toFixed(1)}</td>
+        </tr>
+      `).join('');
+    }
+
+    // --- HORARIO ACTUAL ---
+    function renderHorario() {
+      const tbody = document.getElementById('horario-tbody');
+      if (!tbody) return;
+      let html = '';
+      for (let h = 6; h <= 22; h++) {
+        const hh1 = String(h).padStart(2, '0') + ':00';
+        const hh2 = String(h + 1).padStart(2, '0') + ':00';
+        html += `
+          <tr>
+            <td class="bg-[#b5c4ff] border border-gray-300 font-semibold text-[#111111] py-0.5">${hh1} a ${hh2}</td>
+            <td class="bg-[#f5f5f5] border border-gray-300 py-0.5">-</td>
+            <td class="bg-[#f5f5f5] border border-gray-300 py-0.5">-</td>
+            <td class="bg-[#f5f5f5] border border-gray-300 py-0.5">-</td>
+            <td class="bg-[#f5f5f5] border border-gray-300 py-0.5">-</td>
+            <td class="bg-[#f5f5f5] border border-gray-300 py-0.5">-</td>
+            <td class="bg-[#f5f5f5] border border-gray-300 py-0.5">-</td>
+          </tr>
+        `;
+      }
+      tbody.innerHTML = html;
+    }
+
+    // --- INFORMACIÓN EPS (INTERACTIVA) ---
+    function populateEpsSelect(items, selectedVal) {
+      const sel = document.getElementById('eps-select');
+      if (!sel) return;
+      sel.innerHTML = items.map(eps => `<option value="${eps}">${eps}</option>`).join('');
+      if (selectedVal && items.includes(selectedVal)) {
+        sel.value = selectedVal;
+      }
+    }
+
+    function filterEpsOptions() {
+      const q = (document.getElementById('eps-filter')?.value || '').trim().toUpperCase();
+      if (q.length < 3) {
+        populateEpsSelect(EPS_LIST, studentState.eps);
+        return;
+      }
+      const filtered = EPS_LIST.filter(eps => eps.toUpperCase().includes(q));
+      populateEpsSelect(filtered.length ? filtered : EPS_LIST, studentState.eps);
+    }
+
+    function saveEpsChanges(e) {
+      e.preventDefault();
+      studentState.eps = document.getElementById('eps-select').value;
+      studentState.beneficiary = document.getElementById('eps-beneficiary').checked;
+
+      const bar = document.getElementById('eps-status-bar');
+      if (bar) {
+        bar.textContent = `Cambios guardados: EPS "${studentState.eps}" (${studentState.beneficiary ? 'Beneficiario de sus padres' : 'Cotizante / Independiente'}).`;
+        bar.classList.remove('hidden');
+      }
+      showToast('Información de EPS guardada correctamente.', 'success');
+    }
+
+    // --- ACTUALIZACIÓN DE DATOS (INTERACTIVA) ---
+    function populateMunicipioSelect(items, selectedVal) {
+      const sel = document.getElementById('municipio-select');
+      if (!sel) return;
+      sel.innerHTML = items.map(m => `<option value="${m}">${m}</option>`).join('');
+      if (selectedVal && items.includes(selectedVal)) {
+        sel.value = selectedVal;
+      }
+    }
+
+    function filterMunicipioOptions() {
+      const q = (document.getElementById('municipio-filter')?.value || '').trim().toUpperCase();
+      if (!q) {
+        populateMunicipioSelect(MUNICIPIOS_LIST, studentState.municipioExpedicion);
+        return;
+      }
+      const filtered = MUNICIPIOS_LIST.filter(m => m.toUpperCase().includes(q));
+      populateMunicipioSelect(filtered.length ? filtered : MUNICIPIOS_LIST, studentState.municipioExpedicion);
+    }
+
+    function saveDatosChanges(e) {
+      e.preventDefault();
+      const fecha = document.getElementById('datos-fecha').value;
+      const muni = document.getElementById('municipio-select').value;
+      studentState.fechaExpedicion = fecha;
+      studentState.municipioExpedicion = muni;
+
+      const bar = document.getElementById('datos-status-bar');
+      if (bar) {
+        bar.textContent = `Datos actualizados correctamente: Fecha de expedición ${fecha} — Municipio: ${muni}.`;
+        bar.classList.remove('hidden');
+      }
+      showToast('Datos personales actualizados correctamente.', 'success');
+    }
+
+    // --- CAMBIO DE CLAVE & TRÁMITES ---
+    function handlePasswordChange(e) {
+      e.preventDefault();
+      showToast('Modo reporte / solo lectura: el cambio de clave está deshabilitado.', 'info');
+    }
+
+    function onSelectTramite() {
+      const v = document.getElementById('tramite-select').value;
+      document.getElementById('tramite-bar').textContent = v ? `Trámite seleccionado (solo consulta): ${v}` : '-';
+    }
+
+    // --- INICIALIZACIÓN ---
+    window.addEventListener('DOMContentLoaded', () => {
+      generateCaptcha();
+      renderDefinitivas();
+      renderHorario();
+      populateEpsSelect(EPS_LIST, studentState.eps);
+      populateMunicipioSelect(MUNICIPIOS_LIST, studentState.municipioExpedicion);
+    });
+  </script>
+</body>
+</html>
